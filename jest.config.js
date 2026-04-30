@@ -9,7 +9,8 @@ const customJestConfig = {
   moduleNameMapper: {
     "^@/(.*)$": "<rootDir>/$1",
   },
-  testPathIgnorePatterns: ["/node_modules/", "/.next/", "/\\._"],
+  // Ignore macOS AppleDouble copies (._*.js). Do not use "/._" alone — in a regex `.` matches any char and excludes __tests__.
+  testPathIgnorePatterns: ["/node_modules/", "/.next/", "[/\\\\]\\.\\_[^/]+\\.js$"],
   collectCoverageFrom: ["lib/**/*.js", "data/**/*.js", "components/**/*.js", "!**/__tests__/**"],
 };
 
