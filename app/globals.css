@@ -1,0 +1,46 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Jost:wght@200;300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --dark: #191c27;
+  --cream: #faf4ec;
+  --gold: #c9a07a;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Jost', sans-serif;
+  background-color: #faf4ec;
+  color: #191c27;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  .btn-gold {
+    @apply bg-gold text-dark-nav font-jost font-medium tracking-widest text-xs uppercase px-8 py-4 hover:bg-gold-light transition-colors duration-300;
+  }
+  .btn-outline {
+    @apply border border-white/60 text-white font-jost font-medium tracking-widest text-xs uppercase px-8 py-4 hover:bg-white/10 transition-colors duration-300;
+  }
+  .btn-outline-dark {
+    @apply border border-dark/40 text-dark font-jost font-medium tracking-widest text-xs uppercase px-8 py-4 hover:bg-dark/5 transition-colors duration-300;
+  }
+  .section-label {
+    @apply font-jost text-gold tracking-[0.25em] text-xs uppercase mb-4;
+  }
+  .service-card {
+    @apply border border-white/10 bg-white/5 p-8 rounded-sm hover:border-gold/30 transition-all duration-300 flex flex-col;
+  }
+}
