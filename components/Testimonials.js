@@ -1,147 +1,125 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
-
-const categories = ["Family", "Divorce", "Child Custody", "Domestic Violence"];
-
-const testimonials = {
-  Family: [
-    {
-      text: "Autumn Osbourne offered top-notch counsel and legal support during a difficult, high-conflict divorce. My family wouldn't be where we are today without her. The entire Deer Designer Family Law team — from Autumn to paralegals to office staff — consistently goes above and beyond for their clients. I can't recommend Autumn and Deer Designer Family Law enough. Thank you!",
-      name: "Mary",
-      subtitle: "Family Law Client",
-    },
-    {
-      text: "We highly recommend the legal services of attorney Buckley. Attorney Buckley has represented us in a very difficult family issue and we have been more than satisfied. The firm is extremely knowledgeable about family law and has consistently conducted themselves with the utmost professionalism. We would not think of going into a courtroom without them.",
-      name: "David and Pam",
-      subtitle: "Family Law Clients",
-    },
-  ],
-  Divorce: [
-    {
-      text: "From the very first consultation, I knew I was in good hands. The team was compassionate, knowledgeable, and always kept me informed throughout the entire process. They fought hard for a fair outcome and I couldn't be more grateful.",
-      name: "Jennifer T.",
-      subtitle: "Divorce Client",
-    },
-    {
-      text: "Going through a divorce is incredibly stressful, but this firm made the process as smooth as possible. Their expertise in high-asset divorces was invaluable, and they protected my financial interests at every turn.",
-      name: "Robert M.",
-      subtitle: "Divorce Client",
-    },
-  ],
-  "Child Custody": [
-    {
-      text: "When it came to my children's future, I needed the best. Deer Designer Family Law delivered. They crafted a custody agreement that truly put my children first and helped us reach a solution that works for everyone.",
-      name: "Sarah K.",
-      subtitle: "Child Custody Client",
-    },
-    {
-      text: "The attorneys here understood how important this case was to me. They were thorough, prepared, and genuinely cared about the outcome for my kids. I would recommend them to any parent facing a custody battle.",
-      name: "Michael R.",
-      subtitle: "Child Custody Client",
-    },
-  ],
-  "Domestic Violence": [
-    {
-      text: "In the most vulnerable time of my life, this firm provided not just legal support but genuine compassion. They moved quickly to protect me and my children, and I felt safe and supported throughout the entire process.",
-      name: "Anonymous",
-      subtitle: "Domestic Violence Client",
-    },
-    {
-      text: "I cannot thank the team enough for their swift action and unwavering support. They understood the urgency of my situation and made sure I was protected at every step. Truly exceptional advocates.",
-      name: "Christine L.",
-      subtitle: "Domestic Violence Client",
-    },
-  ],
-};
+import { TESTIMONIAL_CATEGORIES, TESTIMONIALS_BY_CATEGORY } from "@/data/testimonials";
+import { sliceTestimonialsPage, testimonialTotalPages } from "@/lib/testimonialPagination";
 
 export default function Testimonials() {
-  const [activeCategory, setActiveCategory] = useState("Family");
-  const [page, setPage] = useState(0);
-  const current = testimonials[activeCategory] || [];
-  const totalPages = Math.ceil(current.length / 2);
+  const [{ activeCategory, page }, setNav] = useState({ activeCategory: "Family", page: 0 });
+  const current = TESTIMONIALS_BY_CATEGORY[activeCategory] || [];
+  const totalPages = testimonialTotalPages(current.length, 2);
+  const activePage = Math.min(page, totalPages - 1);
+  const panelId = `testimonial-panel-${activeCategory}`;
 
-  const handleCategory = (cat) => {
-    setActiveCategory(cat);
-    setPage(0);
-  };
+  const handleCategory = (cat) => setNav({ activeCategory: cat, page: 0 });
+
+  const visible = sliceTestimonialsPage(current, activePage, 2);
 
   return (
-    <section className="bg-dark py-24 px-6">
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-12">
-          <p className="section-label">Testimonials</p>
-          <h2 className="font-cormorant text-5xl md:text-6xl font-light text-white mb-10">
-            <em>Hear What Our Clients Have to Say</em>
-          </h2>
+    <section className="bg-dark px-section-x pb-14 pt-14 sm:pb-[91px] sm:pt-[90px]">
+      <div className="mx-auto flex max-w-[1240px] flex-col items-center gap-10 sm:gap-16">
+        <div className="flex w-full flex-col items-center gap-8 sm:gap-9">
+          <div className="flex w-full max-w-[1202px] flex-col items-center gap-8 sm:gap-[50px]">
+            <div className="flex flex-col items-center gap-1 text-center">
+              <p className="section-label !mb-0 text-center">Testimonials</p>
+              <h2 className="px-1 font-cormorant text-[clamp(1.85rem,4.5vw,3.5rem)] font-medium italic leading-tight text-cream sm:px-0 sm:leading-[56.32px]">
+                Hear What Our Clients Have to Say
+              </h2>
+            </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => handleCategory(cat)}
-                className={`font-jost tracking-[0.2em] text-xs uppercase px-6 py-2.5 rounded-full border transition-all duration-300 ${
-                  activeCategory === cat
-                    ? "bg-gold border-gold text-dark"
-                    : "border-white/30 text-white/70 hover:border-gold/50 hover:text-gold"
-                }`}
+            <div className="flex w-full max-w-full flex-wrap items-center justify-center gap-2 sm:gap-[15px]">
+              {TESTIMONIAL_CATEGORIES.map(({ id, label }) => (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => handleCategory(id)}
+                  className={`min-h-9 rounded-[23px] border-[1.5px] border-gold px-4 py-1.5 font-aboreto text-sm font-normal leading-snug transition-all duration-300 sm:min-h-8 sm:px-6 sm:py-1 sm:text-lg sm:leading-[26.28px] ${
+                    activeCategory === id ? "bg-gold text-ivory" : "bg-transparent text-gold hover:bg-gold/10"
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div
+            id={panelId}
+            role="tabpanel"
+            aria-labelledby={`testimonial-tab-${activeCategory}-${activePage}`}
+            className="flex w-full flex-col flex-wrap items-stretch justify-center gap-8 sm:gap-[50px] md:flex-row md:items-start"
+          >
+            {visible.map((t, i) => (
+              <div
+                key={`${activeCategory}-${activePage}-${t.name}-${i}`}
+                className="bezel-gold-soft flex min-h-0 w-full max-w-[595px] flex-col items-center gap-5 rounded-[13px] border border-gold-soft bg-[rgba(255,247,240,0.03)] px-6 pb-6 pt-7 sm:min-h-[380px] sm:gap-[25px] sm:px-[41px] sm:pb-[29px] sm:pt-[35px] md:min-h-[436px] md:flex-1 md:min-w-0"
               >
-                {cat}
-              </button>
+                <div className="flex justify-center opacity-50">
+                  <Image
+                    src="/images/icon-testimonial-quotes.png"
+                    alt=""
+                    width={51}
+                    height={51}
+                    className="h-9 w-[45px] object-contain"
+                    aria-hidden
+                  />
+                </div>
+                <p className="max-w-[512px] text-center font-cormorant text-[clamp(1.05rem,3.2vw,1.625rem)] font-normal italic leading-snug text-cream sm:text-[22px] md:text-[26px]">
+                  {t.text}
+                </p>
+                <div className="mt-auto flex w-full items-center gap-[15px] sm:max-w-[170px]">
+                  <div className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full border-2 border-gold bg-white/10 sm:h-[60px] sm:w-[60px]">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(255,247,240,0.5)" strokeWidth="1.5" aria-hidden>
+                      <circle cx="12" cy="8" r="4" />
+                      <path d="M4 20c0-4.4 3.6-8 8-8s8 3.6 8 8" />
+                    </svg>
+                  </div>
+                  <div className="min-w-0 text-left">
+                    <p className="font-aboreto text-[15px] font-normal leading-snug text-gold sm:text-[17px] sm:leading-[26.28px]">{t.name}</p>
+                    <p className="font-cormorant text-[15px] italic leading-snug text-cream/60 sm:text-[17px] sm:leading-[26.28px]">{t.subtitle}</p>
+                  </div>
+                </div>
+              </div>
             ))}
           </div>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6 mb-8">
-          {current.slice(page * 2, page * 2 + 2).map((t, i) => (
-            <div key={i} className="border border-white/10 bg-white/5 p-10 rounded-sm">
-              <div className="text-gold/50 mb-6">
-                <svg width="40" height="32" viewBox="0 0 40 32" fill="currentColor">
-                  <path d="M0 32V20C0 12.8 2.8 7.2 8.4 3.2L11.6 6.4C8.8 8.4 7.2 11.6 6.8 16H12V32H0zm22 0V20c0-7.2 2.8-12.8 8.4-16.8L33.6 6.4c-2.8 2-4.4 5.2-4.8 9.6H34V32H22z" />
-                </svg>
-              </div>
-              <p className="font-cormorant italic text-white/80 text-lg leading-relaxed mb-8">{t.text}</p>
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.4)" strokeWidth="1.5">
-                    <circle cx="12" cy="8" r="4" />
-                    <path d="M4 20c0-4.4 3.6-8 8-8s8 3.6 8 8" />
-                  </svg>
-                </div>
-                <div>
-                  <p className="font-jost text-gold tracking-[0.15em] text-xs uppercase">{t.name}</p>
-                  <p className="font-cormorant italic text-white/40 text-sm">{t.subtitle}</p>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {totalPages > 1 && (
-          <div className="flex justify-center gap-2 mb-10">
-            {Array.from({ length: totalPages }).map((_, i) => (
+        <div className="flex w-full justify-center gap-[7.5px] py-1" role="tablist" aria-label="Testimonial pages">
+          {Array.from({ length: totalPages }).map((_, i) => {
+            const isActive = i === activePage;
+            return (
               <button
                 key={i}
+                id={`testimonial-tab-${activeCategory}-${i}`}
                 type="button"
-                onClick={() => setPage(i)}
-                className={`rounded-full transition-all duration-300 ${
-                  i === page ? "w-8 h-2 bg-gold" : "w-2 h-2 bg-white/30 hover:bg-white/50"
-                }`}
-                aria-label={`Page ${i + 1}`}
-              />
-            ))}
-          </div>
-        )}
-
-        <div className="text-center">
-          <a href="#" className="btn-gold inline-flex items-center gap-2">
-            Read More Testimonials
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M5 12h14M12 5l7 7-7 7" />
-            </svg>
-          </a>
+                role="tab"
+                aria-selected={isActive}
+                aria-controls={panelId}
+                aria-current={isActive ? "true" : undefined}
+                aria-label={`Testimonials page ${i + 1} of ${totalPages}`}
+                onClick={() => setNav((n) => ({ ...n, page: i }))}
+                className="group inline-flex h-11 min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/70 focus-visible:ring-offset-2 focus-visible:ring-offset-dark"
+              >
+                <span
+                  className={`block rounded-full transition-all duration-300 ${
+                    isActive
+                      ? "h-[11px] w-8 bg-gold"
+                      : "h-3 w-3 bg-[rgba(255,247,240,0.2)] group-hover:bg-[rgba(255,247,240,0.35)] group-focus-visible:bg-[rgba(255,247,240,0.35)]"
+                  }`}
+                  aria-hidden
+                />
+              </button>
+            );
+          })}
         </div>
+
+        <a href="#" className="btn-gold inline-flex min-h-[48px] items-center gap-3">
+          Read More Testimonials
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
       </div>
     </section>
   );

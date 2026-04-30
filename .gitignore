@@ -20,6 +20,9 @@
 .DS_Store
 *.pem
 
+# macOS AppleDouble / resource forks (must not ship in public/)
+**/._*
+
 # debug
 npm-debug.log*
 yarn-debug.log*

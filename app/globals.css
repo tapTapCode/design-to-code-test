@@ -1,13 +1,15 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Jost:wght@200;300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Aboreto&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --dark: #191c27;
-  --cream: #faf4ec;
-  --gold: #c9a07a;
+  --dark: #16191f;
+  --cream: #fff7f0;
+  --gold: #c49e78;
+  /* Matches Tailwind `gold-soft` — used for bezel frames */
+  --gold-soft-border: rgba(196, 158, 120, 0.1);
 }
 
 * {
@@ -18,29 +20,77 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(6.5rem + env(safe-area-inset-top, 0px));
+}
+
+@media (min-width: 1024px) {
+  html {
+    scroll-padding-top: calc(7.5rem + env(safe-area-inset-top, 0px));
+  }
 }
 
 body {
-  font-family: 'Jost', sans-serif;
-  background-color: #faf4ec;
-  color: #191c27;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  background-color: #fff7f0;
+  color: #16191f;
   -webkit-font-smoothing: antialiased;
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
 }
 
 @layer components {
   .btn-gold {
-    @apply bg-gold text-dark-nav font-jost font-medium tracking-widest text-xs uppercase px-8 py-4 hover:bg-gold-light transition-colors duration-300;
+    @apply bg-gold text-dark font-aboreto font-normal tracking-[0.0875em] text-base uppercase px-[27px] py-[17px] hover:opacity-90 transition-opacity duration-300;
   }
   .btn-outline {
-    @apply border border-white/60 text-white font-jost font-medium tracking-widest text-xs uppercase px-8 py-4 hover:bg-white/10 transition-colors duration-300;
+    @apply border border-ivory text-ivory font-aboreto font-normal tracking-[0.0875em] text-base uppercase px-[27px] py-[17px] hover:bg-white/10 transition-colors duration-300;
   }
   .btn-outline-dark {
-    @apply border border-dark/40 text-dark font-jost font-medium tracking-widest text-xs uppercase px-8 py-4 hover:bg-dark/5 transition-colors duration-300;
+    @apply border border-dark/40 text-dark font-aboreto font-normal tracking-[0.0875em] text-base uppercase px-[27px] py-[17px] hover:bg-dark/5 transition-colors duration-300;
   }
   .section-label {
-    @apply font-jost text-gold tracking-[0.25em] text-xs uppercase mb-4;
+    @apply font-aboreto text-gold tracking-[0.175em] text-[15px] leading-[18.77px] uppercase mb-1;
   }
+  .section-label-cocoa {
+    @apply font-aboreto text-cocoa tracking-[0.175em] text-[15px] leading-[18.77px] uppercase mb-1;
+  }
+  /**
+   * Inset “bezel” lighting on top/left (highlight) and bottom/right (shade).
+   * Pairs with `border border-gold-soft` or `border: 1px solid var(--gold-soft-border)`.
+   */
+  .bezel-gold-soft {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 247, 240, 0.14),
+      inset 1px 0 0 rgba(255, 247, 240, 0.07),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.2),
+      inset -1px 0 0 rgba(0, 0, 0, 0.12),
+      inset 0 0 0 1px rgba(196, 158, 120, 0.05);
+  }
+
   .service-card {
-    @apply border border-white/10 bg-white/5 p-8 rounded-sm hover:border-gold/30 transition-all duration-300 flex flex-col;
+    @apply flex flex-col rounded-[13px] px-5 py-5 transition-all duration-300 sm:px-[31px] sm:py-[22px];
+    background: rgba(255, 247, 240, 0.05);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--gold-soft-border);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 247, 240, 0.15),
+      inset 1px 0 0 rgba(255, 247, 240, 0.08),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.22),
+      inset -1px 0 0 rgba(0, 0, 0, 0.14),
+      inset 0 0 0 1px rgba(196, 158, 120, 0.06),
+      inset 0 -6px 20px rgba(0, 0, 0, 0.2);
+  }
+
+  .service-card:hover {
+    background: rgba(255, 247, 240, 0.08);
+    border-color: rgba(196, 158, 120, 0.16);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 247, 240, 0.2),
+      inset 1px 0 0 rgba(255, 247, 240, 0.1),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.26),
+      inset -1px 0 0 rgba(0, 0, 0, 0.18),
+      inset 0 0 0 1px rgba(196, 158, 120, 0.09),
+      inset 0 -6px 22px rgba(0, 0, 0, 0.22);
   }
 }
